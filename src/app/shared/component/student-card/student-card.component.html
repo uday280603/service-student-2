@@ -1,0 +1,40 @@
+<div class="card" *ngIf="getAllStudents.length > 0 ; else noStudent">
+
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Sr NO</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Edit</th>
+            <th>Remove</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let std of getAllStudents; let i = index ; trackBy trackByFun">
+            <td>{{ i + 1 }}</td>
+            <td>{{ std.fname }}</td>
+            <td>{{ std.lname }}</td>
+            <td>{{ std.email }}</td>
+            <td class="d-flex justify-content-center align-item-center">
+              <button mat-mini-fab color="primary" (click)="onEditStd(std)">
+                <mat-icon>edit</mat-icon>
+              </button>
+            </td>
+            <td >
+              <button mat-mini-fab color="warn" (click)="onRemoveStd(std.stdId)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<ng-template #noStudent>
+  <p class="alert alert-info">NO STUDENT IN DATABASE..!</p>
+</ng-template>

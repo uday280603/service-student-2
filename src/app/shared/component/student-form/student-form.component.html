@@ -1,0 +1,63 @@
+<div class="card">
+  <!-- stdId: 101,
+    fname: "Rahul",
+    lname: "Sharma",
+    email:  -->
+  <div class="card-body">
+    <form #studentForm="ngForm" (ngSubmit)="onAddStudent()">
+      <div class="form-group">
+        <label for="fname">First Name</label>
+        <input
+          ngModel
+          required
+          name="fname"
+          #fname="ngModel"
+          type="text"
+          class="form-control"
+          pattern="^[A-Za-z]+$"
+        />
+      </div>
+      <ng-container *ngIf="fname.touched && fname.dirty">
+        <strong class="text-danger" *ngIf="fname.hasError('pattern')"
+          >Enter Valid Name..</strong
+        >
+      </ng-container>
+      <div class="form-group">
+        <label for="lname">Last Name</label>
+        <input
+          ngModel
+          required
+          name="lname"
+          #lname="ngModel"
+          type="text"
+          class="form-control"
+          pattern="^[A-Za-z]+$"
+        />
+      </div>
+      <ng-container *ngIf="lname.touched && lname.dirty">
+        <strong class="text-danger" *ngIf="lname.hasError('pattern')"
+          >Enter Valid Name..</strong
+        >
+      </ng-container>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          ngModel
+          required
+          name="email"
+          #email="ngModel"
+          type="text"
+          class="form-control"
+          pattern="[a-zA-Z0-9.-_]{1,}@[a-zA-Z.-]{2,}[.]{1}[a-zA-Z]{2,}"
+        />
+      </div>
+      <ng-container *ngIf="email.touched && email.dirty">
+        <strong class="text-danger" *ngIf="email.hasError('pattern')"
+          >Enter Valid Email..</strong
+        >
+      </ng-container>
+      <button *ngIf="!isinEditMode" mat-raised-button color="primary" class="w-100" type="submit">Add Student</button>
+          <button *ngIf="isinEditMode" mat-raised-button color="accent" class="w-100" type="button" (click)="onUpdate()">Update Student</button>
+    </form>
+  </div>
+</div>
